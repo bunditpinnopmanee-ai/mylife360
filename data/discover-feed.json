@@ -1,0 +1,7 @@
+{
+  "schema": "mylife360_discover_feed_v1",
+  "generatedAt": null,
+  "status": "awaiting_live_ingestion",
+  "note": "No pre-fabricated events or restaurants are bundled. Run `npm run ingest:discover` (or GitHub Actions workflow) or click 'ดึงข้อมูลสดล่าสุด' inside the Discover tab to query live sources.",
+  "items": []
+}

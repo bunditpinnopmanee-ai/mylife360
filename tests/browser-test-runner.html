@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <title>MyLife 360 — Automated Browser & IndexedDB Test Runner</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body style="padding:24px;max-width:860px;margin:0 auto">
+  <h1>MyLife 360 — Automated QA & IndexedDB Test Suite</h1>
+  <p class="muted">ทดสอบการทำงานจริงของระบบฐานข้อมูล IndexedDB, ปฏิทิน, สุขภาพ, KPI ธุรกิจ ATL Recovery และระบบคัดกรอง Discover</p>
+  <div id="testSummary" class="card card-mint">กำลังรันชุดทดสอบอัตโนมัติ...</div>
+  <div id="testResults" class="card"></div>
+  <pre id="rawJsonReport" style="display:none"></pre>
+
+  <script type="module">
+    import { getTestCases } from './core.suites.js';
+
+    async function runAll() {
+      const cases = getTestCases({ useIndexedDb: true });
+      const results = [];
+      let passed = 0;
+      let failed = 0;
+
+      for (const tc of cases) {
+        const t0 = performance.now();
+        try {
+          await tc.fn();
+          const ms = Math.round(performance.now() - t0);
+          passed += 1;
+          results.push({ name: tc.name, status: 'PASS', ms });
+        } catch (err) {
+          const ms = Math.round(performance.now() - t0);
+          failed += 1;
+          results.push({ name: tc.name, status: 'FAIL', ms, error: err.message });
+        }
+      }
+
+      const summaryEl = document.getElementById('testSummary');
+      summaryEl.innerHTML = `
+        <h2 style="margin:0;color:${failed === 0 ? 'var(--green-deep)' : 'var(--red)'}">
+          ${failed === 0 ? '✓ ผ่านการทดสอบทั้งหมด' : '✕ พบข้อผิดพลาด'}: ${passed} / ${cases.length} ชุดทดสอบ
+        </h2>
+      `;
+
+      document.getElementById('testResults').innerHTML = results.map((r) => `
+        <div class="list-item">
+          <div class="list-item-body">
+            <div class="list-item-title">${r.status === 'PASS' ? '✅' : '❌'} ${r.name}</div>
+            ${r.error ? `<div class="list-item-meta" style="color:var(--red)">${r.error}</div>` : `<div class="list-item-meta">ใช้เวลา ${r.ms} ms</div>`}
+          </div>
+          <span class="pill ${r.status === 'PASS' ? '' : 'red'}">${r.status}</span>
+        </div>
+      `).join('');
+
+      const report = { total: cases.length, passed, failed, results };
+      window.__TEST_REPORT__ = report;
+      document.getElementById('rawJsonReport').textContent = JSON.stringify(report, null, 2);
+    }
+
+    runAll();
+  </script>
+</body>
+</html>

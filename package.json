@@ -1,0 +1,28 @@
+{
+  "name": "mylife360",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "MyLife 360 — Personal Life, Health, ATL Recovery CEO Dashboard & Bangkok Lifestyle Discovery (Android + PWA)",
+  "scripts": {
+    "start": "http-server . -p 4173 -c-1",
+    "lint": "node scripts/lint-and-validate.js",
+    "test": "node --test tests/core.test.js",
+    "build:web": "node scripts/prepare-web.js",
+    "ingest:discover": "node scripts/ingest-discover.js",
+    "android:init": "cap add android",
+    "android:configure": "node scripts/configure-android.js",
+    "android:sync": "cap sync android",
+    "android:open": "cap open android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.2.1",
+    "@capacitor/core": "^6.2.1",
+    "@capacitor/geolocation": "^6.0.2",
+    "@capacitor/local-notifications": "^6.1.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.2.1",
+    "http-server": "^14.1.1"
+  }
+}

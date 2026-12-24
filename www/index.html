@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#112e25">
+  <meta name="description" content="MyLife 360 — แอปจัดการตารางชีวิต สุขภาพ แดชบอร์ดธุรกิจ ATL Recovery และค้นหากิจกรรมไลฟ์สไตล์ในกรุงเทพฯ">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <link rel="stylesheet" href="css/styles.css">
+  <title>MyLife 360</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-header">
+      <div class="header-top-row">
+        <div>
+          <div class="brand-eyebrow">PERSONAL LIFE · HEALTH · ATL BUSINESS · DISCOVER</div>
+          <div class="brand-title-row">
+            <h1>MyLife 360</h1>
+          </div>
+          <p class="brand-subtitle">สมดุลชีวิต สุขภาพ ธุรกิจ และไลฟ์สไตล์กรุงเทพฯ</p>
+        </div>
+        <div class="header-actions">
+          <div class="status-chip" title="สถานะการทำงานแบบ Local-First">
+            <span class="status-dot" id="netStatusDot"></span>
+            <span id="netStatusText">พร้อมใช้งาน</span>
+          </div>
+          <button class="icon-btn" id="openSettingsBtn" aria-label="ตั้งค่าระบบและสำรองข้อมูล" title="ตั้งค่า & สำรองข้อมูล">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <section id="view-home" class="view-section active" aria-label="Home"></section>
+      <section id="view-life" class="view-section" aria-label="My Life"></section>
+      <section id="view-health" class="view-section" aria-label="Health"></section>
+      <section id="view-business" class="view-section" aria-label="Business"></section>
+      <section id="view-discover" class="view-section" aria-label="Discover"></section>
+      <section id="view-settings" class="view-section" aria-label="Settings"></section>
+    </main>
+  </div>
+
+  <nav class="bottom-nav" aria-label="เมนูหลัก">
+    <div class="bottom-nav-inner">
+      <button class="nav-tab active" data-nav-tab="home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 10.5L12 3l9 7.5"></path>
+          <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"></path>
+        </svg>
+        <span>หน้าหลัก</span>
+      </button>
+      <button class="nav-tab" data-nav-tab="life">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="17" rx="2"></rect>
+          <line x1="16" y1="2" x2="16" y2="6"></line>
+          <line x1="8" y1="2" x2="8" y2="6"></line>
+          <line x1="3" y1="10" x2="21" y2="10"></line>
+        </svg>
+        <span>My Life</span>
+      </button>
+      <button class="nav-tab" data-nav-tab="health">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"></path>
+        </svg>
+        <span>Health</span>
+      </button>
+      <button class="nav-tab" data-nav-tab="business">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="7" width="20" height="14" rx="2"></rect>
+          <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"></path>
+          <line x1="12" y1="12" x2="12" y2="16"></line>
+          <line x1="8" y1="14" x2="16" y2="14"></line>
+        </svg>
+        <span>Business</span>
+      </button>
+      <button class="nav-tab" data-nav-tab="discover">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9"></circle>
+          <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+        </svg>
+        <span>Discover</span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true">
+    <div class="modal-panel" id="modalPanel"></div>
+  </div>
+
+  <div class="toast" id="appToast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
