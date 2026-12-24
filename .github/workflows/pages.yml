@@ -1,0 +1,46 @@
+name: Deploy MyLife 360 PWA to GitHub Pages
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Build & verify web app
+        id: build_app
+        run: |
+          PROJECT_DIR="."
+          if [ ! -f "package.json" ] && [ -f "mylife360-complete/package.json" ]; then
+            PROJECT_DIR="mylife360-complete"
+          fi
+          echo "dir=$PROJECT_DIR" >> "$GITHUB_OUTPUT"
+          cd "$PROJECT_DIR"
+          npm install
+          npm run lint
+          npm test
+          npm run build:web
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: '${{ steps.build_app.outputs.dir }}/www'
+      - id: deployment
+        uses: actions/deploy-pages@v4
