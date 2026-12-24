@@ -1,0 +1,72 @@
+name: Build, Test & Release Android APK
+
+on:
+  push:
+    branches: [ main, master ]
+    tags: [ 'v*' ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  verify-and-build-android:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Locate project directory
+        id: proj
+        run: |
+          PROJECT_DIR="."
+          if [ ! -f "package.json" ] && [ -f "mylife360-complete/package.json" ]; then
+            PROJECT_DIR="mylife360-complete"
+          fi
+          echo "dir=$PROJECT_DIR" >> "$GITHUB_OUTPUT"
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install, lint, test & build web assets
+        working-directory: ${{ steps.proj.outputs.dir }}
+        run: |
+          npm install
+          npm run lint
+          npm test
+          npm run build:web
+
+      - name: Setup Java 17 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Initialize & sync Capacitor Android project
+        working-directory: ${{ steps.proj.outputs.dir }}
+        run: |
+          if [ ! -d "android" ]; then
+            npx cap add android
+          fi
+          npm run android:configure
+          npx cap sync android
+
+      - name: Build Debug APK
+        working-directory: ${{ steps.proj.outputs.dir }}
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Upload Debug APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: MyLife360-debug-apk
+          path: ${{ steps.proj.outputs.dir }}/android/app/build/outputs/apk/debug/app-debug.apk
